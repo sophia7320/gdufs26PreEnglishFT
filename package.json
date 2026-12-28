@@ -1,0 +1,11 @@
+{
+  "name": "huayun-china-culture-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "中国文化概况英语期末复习网站",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

@@ -1,6 +1,6 @@
 import { stats, units, highFreqWords, essays, tfQuestions, mcQuestions, clozePassages } from './data/index.js';
 
-const KEY = 'huayun-review-state-v1';
+const KEY = 'gdufs26PreEnglishFT-review-state-v1';
 
 const defaults = () => ({
   version: 1,

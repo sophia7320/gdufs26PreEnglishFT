@@ -49,7 +49,7 @@ const navGroups = [
   {
     title: '深度资料',
     items: [
-      { label: '课文译读', href: '#/reading', match: 'reading', icon: 'reading', meta: '11' },
+      { label: '课文精读', href: '#/reading', match: 'reading', icon: 'reading', meta: '11' },
       { label: '词汇手册', href: '#/vocab', match: 'vocab', icon: 'book', meta: '60+' },
       { label: '闪卡记忆', href: '#/flashcards', match: 'flashcards', icon: 'cards' },
     ],
@@ -157,10 +157,10 @@ function routeMeta(route) {
     const u = unitById[parts[1]];
     return { view: unitView, title: u ? `Unit ${u.id} · ${u.title}` : '知识单元' };
   }
-  if (path === '/reading') return { view: readingView, title: '课文译读' };
+  if (path === '/reading') return { view: readingView, title: '课文精读' };
   if (parts[0] === 'reading') {
     const r = readingById[parts[1]];
-    return { view: readingDetailView, title: r ? `${r.id} · ${r.title}` : '课文译读' };
+    return { view: readingDetailView, title: r ? `${r.id} · ${r.title}` : '课文精读' };
   }
   if (path === '/vocab') return { view: vocabView, title: '词汇手册' };
   if (path === '/flashcards') return { view: flashcardsView, title: '闪卡记忆' };

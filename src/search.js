@@ -55,11 +55,11 @@ export function buildSearchIndex() {
   }
   for (const r of readings) {
     items.push({
-      type: '课文译读', tag: `Unit ${r.id}`,
+      type: '课文精读', tag: `Unit ${r.id}`,
       title: `${r.id} · ${r.title}`,
-      subtitle: `p.${r.pages} · ${r.paragraphs.length} 段中文译读 · ${r.selfTests.length} 条自测`,
+      subtitle: `p.${r.pages} · ${r.lineCount} 句逐行双语 · ${r.selfTests.length} 条自测`,
       href: `#/reading/${r.id}`,
-      hay: `${r.id} ${r.title} ${r.paragraphs.map((p) => p.text).join(' ')}`,
+      hay: `${r.id} ${r.title} ${r.titleEn} ${r.paragraphs.map((p) => p.lines.map(([en, cn]) => en + ' ' + cn).join(' ')).join(' ')}`,
     });
   }
   for (const p of pitfalls) {
@@ -107,7 +107,7 @@ export function searchAll(raw) {
     if (title.startsWith(q)) score += 10;
     if (title.includes(q)) score += 6;
     if (item.subtitle.toLowerCase().includes(q)) score += 2;
-    const order = { 考点词: 5, 核心术语: 4, 高频词: 4, 范文: 3, 单元: 3, 课文译读: 2, 易错: 2, 名言: 2, 选词填空: 1 };
+    const order = { 考点词: 5, 核心术语: 4, 高频词: 4, 范文: 3, 单元: 3, 课文精读: 2, 易错: 2, 名言: 2, 选词填空: 1 };
     score += order[item.type] || 0;
     scored.push({ item, score });
   }

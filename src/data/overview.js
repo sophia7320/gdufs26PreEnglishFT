@@ -115,7 +115,7 @@ export const priorityNote = [
 export const reintroduce = [
   '先看《复习总纲》与录音整理，明确题型、范围与分值。',
   '按优先级逐单元过中文背景、必考词、出题示例和记忆钩子。',
-  '对照课文译读与考点，做每篇中英自测，理解出题原句。',
+  '对照课文全文与逐句译文，做每篇中英自测，理解出题原句。',
   '背高频词、核心术语与 CET-4+ 词汇；用闪卡反复筛出错词。',
   '用判断题、单选、选词填空专项训练，再对照答案解析。',
   '整理 10 篇写作范文：三类节日素材 + 儒道/阴阳思辨素材。',
@@ -173,12 +173,12 @@ export const planStages = [
   {
     id: 'reading',
     num: '03',
-    title: '回归课文译读',
+    title: '回归课文全文',
     time: '2 天',
-    desc: '11 篇课文的中文译读与中英自测，重点看每篇的细节与课后判断原句。',
+    desc: '11 篇课文的英文全文、逐行双语与中英自测，重点看每篇的细节与课后判断原句。',
     href: '#/reading',
     links: [
-      { label: '课文译读总览', href: '#/reading' },
+      { label: '课文精读总览', href: '#/reading' },
       { label: 'Unit 5A 古建筑', href: '#/reading/5A' },
       { label: 'Unit 12A 儒家', href: '#/reading/12A' },
     ],

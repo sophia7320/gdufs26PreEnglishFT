@@ -133,6 +133,7 @@ function renderTerms(unit) {
         <span class="term-no">${String(i + 1).padStart(2, '0')}</span>
         <div class="term-cn">${esc(t.cn)}</div>
         <div class="term-en">${esc(t.en)}</div>
+        ${t.ipa ? `<div class="term-ipa">${esc(t.ipa)}</div>` : ''}
         <div class="term-tip">${icon('lightbulb', 14)}<span>${esc(t.tip)}</span></div>
       </article>`).join('')}
     </div>`;
@@ -156,7 +157,7 @@ function renderCore(unit) {
       ${unit.coreTerms.map((t, i) => `<details class="core-card">
         <summary>
           <span class="core-no">${String(i + 1).padStart(2, '0')}</span>
-          <span class="core-main"><strong>${esc(t.term)}</strong><em>${esc(t.meaning)}</em></span>
+          <span class="core-main"><strong>${esc(t.term)}</strong>${t.ipa ? `<small class="core-ipa">${esc(t.ipa)}</small>` : ''}<em>${esc(t.meaning)}</em></span>
           <span class="core-chev">${icon('chevronDown', 18)}</span>
         </summary>
         <div class="core-body">
@@ -207,7 +208,7 @@ function renderVocab(unit) {
         const isKnown = Boolean(state.vocabKnown[w.id]);
         return `<div class="hf-row ${isKnown ? 'is-known' : ''}">
           <button class="hf-toggle" data-action="toggle-vocab" data-id="${w.id}" aria-pressed="${isKnown}" title="${isKnown ? '标记为未掌握' : '标记为已掌握'}">${icon(isKnown ? 'checkCircle' : 'circle', 19)}</button>
-          <div class="hf-word"><strong>${esc(w.word)}</strong><span>${esc(w.cn)}</span></div>
+          <div class="hf-word"><strong>${esc(w.word)}</strong>${w.ipa ? `<em class="hf-ipa">${esc(w.ipa)}</em>` : ''}<span>${esc(w.cn)}</span></div>
           <p class="hf-colloc">${esc(w.collocation)}</p>
         </div>`;
       }).join('')}
@@ -341,9 +342,9 @@ function renderAside(unit, tab) {
         <p>${esc(unit.hook)}</p>
       </div>
       ${unitReadings.length ? `<div class="aside-card">
-        <span class="aside-title">对应课文译读</span>
+        <span class="aside-title">对应课文全文</span>
         <div class="aside-reading-list">
-          ${unitReadings.map((r) => `<a href="#/reading/${r.id}"><span class="aside-code">${r.id}</span><span><strong>${esc(r.title)}</strong><small>p.${r.pages} · ${r.paragraphs.length} 段</small></span>${icon('chevronRight', 14)}</a>`).join('')}
+          ${unitReadings.map((r) => `<a href="#/reading/${r.id}"><span class="aside-code">${r.id}</span><span><strong>${esc(r.title)}</strong><small>p.${r.pages} · ${r.paragraphCount} 段 · ${r.lineCount} 句</small></span>${icon('chevronRight', 14)}</a>`).join('')}
         </div>
       </div>` : ''}
       <div class="aside-cta">

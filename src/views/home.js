@@ -191,7 +191,7 @@ function unitBento() {
 
 function toolbox() {
   const tools = [
-    { icon: 'reading', title: '课文精读', en: 'READING', count: `${stats.readings} 篇`, desc: '逐段中文译读 + 中英自测，回到出题原句。', href: '#/reading', cta: '读课文译读' },
+    { icon: 'reading', title: '课文精读', en: 'READING', count: `${stats.readings} 篇`, desc: '英文全文 + 逐句中英对照 + 中英自测，回到出题原句。', href: '#/reading', cta: '精读课文全文' },
     { icon: 'cards', title: '词汇与闪卡', en: 'VOCAB', count: `${stats.highFreq} 高频词 · ${stats.terms} 术语`, desc: '高频搭配、核心术语、165 个 CET-4+ 词，一张张筛。', href: '#/vocab?tab=high', cta: '进词汇手册' },
     { icon: 'target', title: '专项训练', en: 'PRACTICE', count: `${stats.tf} 判断 · ${stats.mc} 单选`, desc: '即时批改与解析，选词填空 12 篇，含甲乙卷。', href: '#/practice', cta: '开始刷题' },
     { icon: 'pen', title: '写作工坊', en: 'WRITING', count: `${stats.essays} 篇范文`, desc: '两种结构、素材矩阵、可迁移段落与改题句式。', href: '#/writing', cta: '进入写作工坊' },

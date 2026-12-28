@@ -5,7 +5,7 @@ import { state } from '../state.js';
 const UNIT_ORDER = ['5', '12', '7', '9', '2', '11'];
 
 function notFound() {
-  return `<div class="view not-found"><span class="big-seal">卷</span><h1>没有找到这篇课文</h1><p>请从课文译读总览重新选择。</p><a class="btn btn-primary" href="#/reading">返回课文译读</a></div>`;
+  return `<div class="view not-found"><span class="big-seal">卷</span><h1>没有找到这篇课文</h1><p>请从课文精读总览重新选择。</p><a class="btn btn-primary" href="#/reading">返回课文精读</a></div>`;
 }
 
 export const readingView = {
@@ -14,17 +14,18 @@ export const readingView = {
       unit: unitById[id],
       items: readings.filter((r) => r.unit === id),
     })).filter((g) => g.items.length && g.unit);
-    const totalPages = readings.reduce((sum, r) => sum + r.paragraphs.length, 0);
+    const totalParagraphs = readings.reduce((sum, r) => sum + r.paragraphCount, 0);
+    const totalLines = readings.reduce((sum, r) => sum + r.lineCount, 0);
     return `<div class="view reading-index-view">
       <header class="page-head page-head-reading">
         <div class="page-head-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span>CLOSE READING · 课文译读</div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>CLOSE READING · 课文精读</div>
           <h1>把课文读薄，把考点读厚</h1>
-          <p>11 篇必读课文的中文译读与中英自测。按原文顺序逐段意译，保留主要细节，帮你把英文原句和中文逻辑对上。</p>
+          <p>11 篇必读课文的英文全文与逐句中文翻译。按教材原文顺序排列，英文原句一行、中文译文一行，附中英自测，帮你把原句和逻辑对上。</p>
         </div>
         <div class="page-head-stats">
-          <div><strong>${readings.length}</strong><span>篇课文</span></div>
-          <div><strong>${totalPages}</strong><span>段译读</span></div>
+          <div><strong>${readings.length}</strong><span>篇全文</span></div>
+          <div><strong>${totalLines}</strong><span>句逐行双语</span></div>
           <div><strong>${readings.reduce((s, r) => s + r.selfTests.length, 0)}</strong><span>条中英自测</span></div>
         </div>
       </header>
@@ -49,7 +50,7 @@ export const readingView = {
               <span class="reading-card-code">${r.id}</span>
               <div class="reading-card-main">
                 <h3>${esc(r.title)}</h3>
-                <p>p.${r.pages} · ${r.paragraphs.length} 段中文译读 · ${r.selfTests.length} 条中英自测</p>
+                <p>p.${r.pages} · ${r.paragraphCount} 段全文 · ${r.lineCount} 句双语 · ${r.selfTests.length} 条中英自测</p>
               </div>
               <span class="reading-card-go">${icon('arrowRight', 18)}</span>
             </a>`).join('')}
@@ -72,14 +73,15 @@ export const readingDetailView = {
     return `<div class="view reading-detail-view" style="--uc:${unit?.color || '#8a6a4a'}">
       <header class="reading-hero">
         <div class="reading-hero-main">
-          <div class="unit-breadcrumb"><a href="#/reading">课文译读</a>${icon('chevronRight', 13)}<span>${reading.id}</span></div>
+          <div class="unit-breadcrumb"><a href="#/reading">课文精读</a>${icon('chevronRight', 13)}<span>${reading.id}</span></div>
           <div class="reading-hero-meta">
             <span class="reading-big-code">${reading.id}</span>
             <span class="pill">Unit ${unit?.id} · ${esc(unit?.title || '')}</span>
             <span class="pill">课本 p.${reading.pages}</span>
           </div>
           <h1>${esc(reading.title)}</h1>
-          <p>${reading.paragraphs.length} 段中文译读 · ${reading.selfTests.length} 条中英自测 · 读完可直接回单元词卡与题库</p>
+          <p class="reading-en-title">${esc(reading.titleEn)}</p>
+          <p>${reading.paragraphCount} 段全文 · ${reading.lineCount} 句逐行双语 · ${reading.selfTests.length} 条中英自测 · 读完可直接回单元词卡与题库</p>
         </div>
         <div class="reading-hero-side">
           <div class="reading-pos">${progressRing(posPct, 64, 6)}<div><strong>${idx + 1}<small> / ${readings.length}</small></strong><span>课文进度</span></div></div>
@@ -91,14 +93,22 @@ export const readingDetailView = {
         <div class="reading-main">
           <div class="reading-paper">
             <div class="paper-head">
-              <span class="paper-kicker">中文译读 · TRANSLATION</span>
-              <span class="paper-note">${icon('info', 14)} 按原文顺序意译，保留主要细节</span>
+              <span class="paper-kicker">全文逐行双语 · BILINGUAL TEXT</span>
+              <span class="paper-note">${icon('book', 14)} 英文原句 / 中文译文逐句对照</span>
             </div>
-            <div class="translation-list">
-              ${reading.paragraphs.map((p) => `<article class="translation-para">
-                <span class="para-no">${String(p.n).padStart(2, '0')}</span>
-                <p>${esc(p.text)}</p>
-              </article>`).join('')}
+            <div class="bilingual-list">
+              ${reading.sections.map((section) => `
+                ${section.heading ? `<h2 class="bilingual-section-head"><span>${esc(section.heading[0])}</span><em>${esc(section.heading[1])}</em></h2>` : ''}
+                ${section.paragraphs.map((p) => `<article class="bilingual-para">
+                  ${p.n ? `<span class="para-no">${String(p.n).padStart(2, '0')}</span>` : '<span class="para-no para-no-empty" aria-hidden="true"></span>'}
+                  <div class="bilingual-lines">
+                    ${p.lines.map(([en, cn]) => `<div class="bilingual-line">
+                      <p class="bilingual-en" lang="en">${esc(en)}</p>
+                      <p class="bilingual-cn">${esc(cn)}</p>
+                    </div>`).join('')}
+                  </div>
+                </article>`).join('')}
+              `).join('')}
             </div>
           </div>
 
@@ -127,7 +137,8 @@ export const readingDetailView = {
             <div class="aside-facts">
               <div><span>单元</span><strong>Unit ${unit?.id} ${esc(unit?.title || '')}</strong></div>
               <div><span>课本页序</span><strong>p.${reading.pages}</strong></div>
-              <div><span>译读段落</span><strong>${reading.paragraphs.length} 段</strong></div>
+              <div><span>全文段落</span><strong>${reading.paragraphCount} 段</strong></div>
+              <div><span>逐句双语</span><strong>${reading.lineCount} 句</strong></div>
               <div><span>中英自测</span><strong>${reading.selfTests.length} 条</strong></div>
             </div>
             <a class="btn btn-primary btn-sm btn-block" href="#/unit/${reading.unit}/background">回 Unit ${unit?.id} 单元页</a>

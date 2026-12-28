@@ -40,13 +40,13 @@ function unitOptions(tab) {
 function filterItems(tab, unit, query) {
   const inUnit = (u) => unit === 'all' || String(u) === String(unit);
   if (tab === 'high') {
-    return highFreqWords.filter((w) => inUnit(w.unit) && matchText(`${w.word} ${w.cn} ${w.collocation}`, query));
+    return highFreqWords.filter((w) => inUnit(w.unit) && matchText(`${w.word} ${w.ipa || ''} ${w.cn} ${w.collocation}`, query));
   }
   if (tab === 'terms') {
-    return termCards.filter((t) => inUnit(t.unit) && matchText(`${t.cn} ${t.en} ${t.tip}`, query));
+    return termCards.filter((t) => inUnit(t.unit) && matchText(`${t.cn} ${t.en} ${t.ipa || ''} ${t.tip}`, query));
   }
   if (tab === 'cet4') {
-    return cet4.filter((w) => matchText(`${w.word} ${w.cn} ${w.en} ${w.pos}`, query));
+    return cet4.filter((w) => matchText(`${w.word} ${w.ipa || ''} ${w.cn} ${w.en} ${w.pos}`, query));
   }
   return classics.filter((c) => inUnit(c.code) && matchText(`${c.en} ${c.note} ${c.code}`, query));
 }
@@ -63,6 +63,7 @@ function renderHighCards(items, query) {
           <button class="vc-know ${known ? 'is-on' : ''}" data-action="toggle-vocab-word" data-id="${w.id}" aria-pressed="${known}" title="${known ? '移出已掌握' : '标记为已掌握'}">${icon(known ? 'checkCircle' : 'circle', 20)}</button>
         </div>
         <h3>${highlight(w.word, query)}</h3>
+        ${w.ipa ? `<div class="vc-ipa">${esc(w.ipa)}</div>` : ''}
         <div class="vc-cn">${highlight(w.cn, query)}</div>
         <p class="vc-colloc">${icon('arrowRight', 13)}<span>${highlight(w.collocation, query)}</span></p>
       </article>`;
@@ -83,6 +84,7 @@ function renderTermCards(items, query) {
         </div>
         <div class="vc-term-cn">${highlight(t.cn, query)}</div>
         <h3>${highlight(t.en, query)}</h3>
+        ${t.ipa ? `<div class="vc-ipa vc-term-ipa">${esc(t.ipa)}</div>` : ''}
         <p class="vc-tip">${highlight(t.tip, query)}</p>
       </article>`;
     }).join('')}
@@ -95,7 +97,7 @@ function renderCet4(items, query) {
     <div class="cet-head-row"><span>No.</span><span>词汇</span><span>中文</span><span>English definition</span></div>
     ${items.map((w) => `<div class="cet-row">
       <span class="cet-no">${String(w.no).padStart(3, '0')}</span>
-      <div class="cet-word"><strong>${highlight(w.word, query)}</strong><span>${esc(w.pos)}</span></div>
+      <div class="cet-word"><strong>${highlight(w.word, query)}</strong><span class="cet-meta"><em>${esc(w.pos)}</em>${w.ipa ? `<span class="cet-ipa">${esc(w.ipa)}</span>` : ''}</span></div>
       <div class="cet-cn">${highlight(w.cn, query)}</div>
       <div class="cet-en">${highlight(w.en, query)}</div>
     </div>`).join('')}
@@ -260,7 +262,9 @@ function buildDeck(deckName, unit) {
       hint: '说出英文术语与考点',
       front: t.cn,
       frontSmall: '中文术语',
+      frontIpa: '',
       backMain: t.en,
+      backIpa: t.ipa || '',
       backSub: t.tip,
     }));
   }
@@ -272,7 +276,9 @@ function buildDeck(deckName, unit) {
     hint: '说出中文与固定搭配',
     front: w.word,
     frontSmall: 'English word',
+    frontIpa: w.ipa || '',
     backMain: w.cn,
+    backIpa: w.ipa || '',
     backSub: w.collocation,
   }));
 }
@@ -342,6 +348,7 @@ export const flashcardsView = {
               <span class="flash-face-top"><span class="unit-badge">Unit ${card.unit} · ${esc(u?.title || '')}</span><span class="flash-count">${index + 1} / ${total}</span></span>
               <span class="flash-hint">${esc(card.hint)}</span>
               <span class="flash-front-main">${esc(card.front)}</span>
+              ${card.frontIpa ? `<span class="flash-front-ipa">${esc(card.frontIpa)}</span>` : ''}
               <span class="flash-front-small">${esc(card.frontSmall)}</span>
               <span class="flash-tap">${icon('refresh', 15)} 点击卡片翻面</span>
             </span>
@@ -349,6 +356,7 @@ export const flashcardsView = {
               <span class="flash-face-top"><span class="unit-badge">Unit ${card.unit} · ${esc(u?.title || '')}</span><span class="flash-count">${index + 1} / ${total}</span></span>
               <span class="flash-hint">答案</span>
               <span class="flash-back-main">${esc(card.backMain)}</span>
+              ${card.backIpa ? `<span class="flash-back-ipa">${esc(card.backIpa)}</span>` : ''}
               <span class="flash-back-sub">${esc(card.backSub)}</span>
               <span class="flash-tap">点击卡片翻回</span>
             </span>

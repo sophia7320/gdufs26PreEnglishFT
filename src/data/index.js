@@ -1,19 +1,43 @@
-import { units } from './units.js';
-import { readings, readingGuideHtml } from './reading.js';
+import { units as rawUnits } from './units.js';
+import { readings as readingMetas, readingGuideHtml } from './reading.js';
+import { fullTexts } from './texts.js';
 import { essays, essayIntroHtml, essayPhrases } from './essays.js';
-import { cet4, classics } from './vocab.js';
+import { cet4 as rawCet4, classics } from './vocab.js';
+import { ipaMap } from './ipa.js';
 import { quickUnits, pitfalls, matrix, writingGuide as reviewWritingGuide } from './review.js';
 import * as overview from './overview.js';
 import { tfQuestions, mcQuestions, clozePassages, mockWriting } from './questions.js';
 
+const withIpa = (text) => ipaMap[String(text).trim().toLowerCase()] || '';
+
+export const units = rawUnits.map((u) => ({
+  ...u,
+  highFreq: u.highFreq.map((w) => ({ ...w, ipa: withIpa(w.word) })),
+  terms: u.terms.map((t) => ({ ...t, ipa: withIpa(t.en) })),
+  coreTerms: u.coreTerms.map((t) => ({ ...t, ipa: withIpa(t.term) })),
+}));
+
+export const cet4 = rawCet4.map((w) => ({ ...w, ipa: withIpa(w.word) }));
+
+export const readings = readingMetas.map((r) => {
+  const full = fullTexts[r.id];
+  const paragraphs = full.sections.flatMap((section) => section.paragraphs);
+  return {
+    ...r,
+    titleEn: full.titleEn,
+    sections: full.sections,
+    paragraphs,
+    paragraphCount: paragraphs.length,
+    lineCount: paragraphs.reduce((sum, p) => sum + p.lines.length, 0),
+  };
+});
+
 export {
-  units,
-  readings,
+  fullTexts,
   readingGuideHtml,
   essays,
   essayIntroHtml,
   essayPhrases,
-  cet4,
   classics,
   quickUnits,
   pitfalls,

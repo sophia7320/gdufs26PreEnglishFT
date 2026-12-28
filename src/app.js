@@ -89,9 +89,9 @@ function shellHtml() {
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="topbar">
       <button class="icon-btn menu-btn" data-action="toggle-nav" aria-label="打开导航" aria-expanded="false">${icon('menu', 21)}</button>
-      <a class="brand" href="#/" aria-label="华韵 · 首页">
-        <span class="brand-seal">华</span>
-        <span class="brand-text"><strong>华韵</strong><small>中国文化概况英语 · 期末复习</small></span>
+      <a class="brand" href="#/" aria-label="gdufs26PreEnglishFT · 首页">
+        <span class="brand-seal">G</span>
+        <span class="brand-text"><strong>gdufs26PreEnglishFT</strong><small>中国文化概况英语 · 期末复习</small></span>
       </a>
       <div class="topbar-crumb" id="topbarTitle"></div>
       <div class="topbar-actions">
@@ -193,7 +193,7 @@ function updateShell(route, meta) {
   });
   const titleEl = document.getElementById('topbarTitle');
   if (titleEl) titleEl.innerHTML = `<span>${esc(meta.title)}</span>`;
-  document.title = `${meta.title} · 华韵 | 中国文化概况英语复习`;
+  document.title = `${meta.title} · gdufs26PreEnglishFT | 中国文化概况英语复习`;
 
   const overall = getOverallProgress();
   const side = document.getElementById('sideProgress');
